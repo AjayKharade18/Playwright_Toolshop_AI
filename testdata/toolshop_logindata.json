@@ -1,0 +1,32 @@
+[
+    {
+        "testName": "Valid Login",
+        "email":"customer@practicesoftwaretesting.com",
+        "password":"welcome01",
+        "validity":"success"
+    },
+    {
+        "testName": "Invalid Login",
+        "email":"abcxyz@test.com",
+        "password":"abcxyz",
+        "validity":"failure"
+    },
+    {
+        "testName": "Invalid Login",
+        "email":" ",
+        "password":"abcxyz",
+        "validity":"failure"
+    },
+    {
+        "testName": "Invalid Login",
+        "email":"abcxyz@test.com",
+        "password":" ",
+        "validity":"failure"
+    },
+    {
+        "testName": "Invalid Login",
+        "email":" ",
+        "password":" ",
+        "validity":"failure"
+    }
+]

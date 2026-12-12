@@ -1,0 +1,115 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Toolshop Product Response Schema",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "description": {
+            "type": ["string", "null"]
+        },
+        "price": {
+            "type": "number"
+        },
+        "is_location_offer": {
+            "type": "boolean"
+        },
+        "is_rental": {
+            "type": "boolean"
+        },
+        "in_stock": {
+            "type": "boolean"
+        },
+        "co2_rating": {
+            "type": ["string", "null"]
+        },
+        "is_eco_friendly": {
+            "type": "boolean"
+        },
+        "product_image": {
+            "type": ["object", "null"],
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "by_name": {
+                    "type": ["string", "null"]
+                },
+                "by_url": {
+                    "type": ["string", "null"]
+                },
+                "source_name": {
+                    "type": ["string", "null"]
+                },
+                "source_url": {
+                    "type": ["string", "null"]
+                },
+                "file_name": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": ["string", "null"]
+                }
+            },
+            "required": [
+                "id",
+                "file_name"
+            ]
+        },
+        "category": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                },
+                "parent_id": {
+                    "type": ["string", "null"]
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "slug"
+            ]
+        },
+        "brand": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "name"
+            ]
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "is_location_offer",
+        "is_rental",
+        "in_stock",
+        "category",
+        "brand"
+    ]
+}

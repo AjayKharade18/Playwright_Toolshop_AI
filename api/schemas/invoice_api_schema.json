@@ -1,0 +1,123 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Toolshop Invoice Response Schema",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "user_id": {
+            "type": "string"
+        },
+        "invoice_date": {
+            "type": "string"
+        },
+        "invoice_number": {
+            "type": "string"
+        },
+        "billing_street": {
+            "type": "string"
+        },
+        "billing_city": {
+            "type": "string"
+        },
+        "billing_state": {
+            "type": ["string", "null"]
+        },
+        "billing_country": {
+            "type": "string"
+        },
+        "billing_postal_code": {
+            "type": ["string", "null"]
+        },
+        "status": {
+            "type": "string"
+        },
+        "status_message": {
+            "type": ["string", "null"]
+        },
+        "subtotal": {
+            "type": "number"
+        },
+        "total": {
+            "type": "number"
+        },
+        "additional_discount_percentage": {
+            "type": ["number", "null"]
+        },
+        "additional_discount_amount": {
+            "type": ["number", "null"]
+        },
+        "eco_discount_percentage": {
+            "type": ["number", "null"]
+        },
+        "eco_discount_amount": {
+            "type": ["number", "null"]
+        },
+        "created_at": {
+            "type": "string"
+        },
+        "payment": {
+            "type": "object",
+            "properties": {
+                "payment_method": {
+                    "type": "string"
+                },
+                "payment_details": {
+                    "type": ["object", "array", "null"]
+                }
+            },
+            "required": [
+                "payment_method"
+            ]
+        },
+        "invoicelines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "invoice_id": {
+                        "type": "string"
+                    },
+                    "product_id": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "integer"
+                    },
+                    "unit_price": {
+                        "type": "number"
+                    },
+                    "discount_percentage": {
+                        "type": ["number", "null"]
+                    },
+                    "discounted_price": {
+                        "type": ["number", "null"]
+                    }
+                },
+                "required": [
+                    "id",
+                    "invoice_id",
+                    "product_id",
+                    "quantity",
+                    "unit_price"
+                ]
+            }
+        }
+    },
+    "required": [
+        "id",
+        "user_id",
+        "invoice_date",
+        "invoice_number",
+        "billing_street",
+        "billing_city",
+        "billing_country",
+        "total",
+        "invoicelines",
+        "payment"
+    ]
+}

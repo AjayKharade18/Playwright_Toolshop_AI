@@ -1,0 +1,73 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Toolshop User Response Schema",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "first_name": {
+            "type": "string"
+        },
+        "last_name": {
+            "type": "string"
+        },
+        "email": {
+            "type": "string"
+        },
+        "phone": {
+            "type": ["string", "null"]
+        },
+        "dob": {
+            "type": ["string", "null"]
+        },
+        "role": {
+            "type": "string"
+        },
+        "enabled": {
+            "type": "boolean"
+        },
+        "totp_enabled": {
+            "type": "boolean"
+        },
+        "failed_login_attempts": {
+            "type": "integer"
+        },
+        "created_at": {
+            "type": "string"
+        },
+        "address": {
+            "type": "object",
+            "properties": {
+                "street": {
+                    "type": ["string", "null"]
+                },
+                "city": {
+                    "type": ["string", "null"]
+                },
+                "state": {
+                    "type": ["string", "null"]
+                },
+                "country": {
+                    "type": ["string", "null"]
+                },
+                "postal_code": {
+                    "type": ["string", "null"]
+                }
+            },
+            "required": [
+                "street",
+                "city",
+                "country",
+                "postal_code"
+            ]
+        }
+    },
+    "required": [
+        "id",
+        "first_name",
+        "last_name",
+        "email",
+        "address"
+    ]
+}
